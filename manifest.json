@@ -1,0 +1,22 @@
+{
+  "name": "わくわく石垣島旅行",
+  "short_name": "石垣島旅行",
+  "description": "2026年5月 石垣島・小浜島・竹富島 7日間の旅行スケジュール",
+  "start_url": "ishigaki-trip.html",
+  "display": "standalone",
+  "background_color": "#FFFCF0",
+  "theme_color": "#FF8C42",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

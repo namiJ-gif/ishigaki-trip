@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>わくわく石垣島旅行 🌺</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF8C42">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="石垣島旅行">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FFFCF0;--orange:#FF6B35;--coral:#FF8A65;
+  --sea:#C8ECEF;--sea2:#A8DEE3;
+  --text:#3D2200;--text2:#888;--border:#F0E4CC;
+  --yellow:#FFF3CD;--green:#D6F0D8;--pink:#FCE4EC;--purple:#EDE7F6;--blue:#E3F2FD;
+}
+body{font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+.app{max-width:480px;margin:0 auto;position:relative}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(150deg,#FF8C42 0%,#FFB347 55%,#FFD740 100%);padding:18px 16px 44px;text-align:center;position:relative;overflow:hidden}
+.hdr-deco{font-size:18px;letter-spacing:6px;opacity:.55;margin-bottom:6px}
+.hdr-title{font-size:22px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(180,80,0,.4);letter-spacing:.5px}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,.88);margin-top:4px;letter-spacing:.3px}
+.hdr-wave{position:absolute;bottom:0;left:0;right:0;height:28px;background:var(--cream);border-radius:50% 50% 0 0 / 100% 100% 0 0}
+
+/* ── TABS ── */
+.tabs-wrap{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:2.5px solid #F0E4CC}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:7px 13px 5px;font-size:11.5px;font-weight:700;color:#BBB;border:none;background:none;border-bottom:3px solid transparent;margin-bottom:-2.5px;font-family:inherit;cursor:pointer;transition:color .2s;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap}
+.tab.active{color:var(--orange);border-bottom-color:var(--orange)}
+.tab .tn{font-size:13px}
+.tab .td{font-size:9.5px;font-weight:400;opacity:.75}
+
+/* ── DAY PANELS ── */
+.panel{display:none;padding-bottom:60px}
+.panel.active{display:block}
+
+/* Day header */
+.dhdr{padding:15px 16px 22px;background:linear-gradient(135deg,var(--dh1),var(--dh2));color:#fff;position:relative;overflow:hidden}
+.dhdr-bg{position:absolute;right:10px;top:6px;font-size:60px;font-weight:800;opacity:.12;line-height:1;pointer-events:none}
+.dhdr-emoji{font-size:20px;margin-bottom:3px}
+.dhdr-title{font-size:16px;font-weight:800;line-height:1.35}
+.dhdr-date{font-size:11px;opacity:.85;margin-top:3px}
+.dhdr-loc{display:inline-block;background:rgba(255,255,255,.28);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;margin-top:7px;letter-spacing:.3px}
+
+/* Timeline */
+.tl{padding:10px 0 2px}
+
+/* Event card */
+.erow{padding:4px 14px}
+.ecard{background:#fff;border-radius:14px;padding:11px 13px;box-shadow:0 2px 12px rgba(0,0,0,.06);border-left:5px solid var(--ec,#DDD);position:relative}
+.etime{font-size:11px;font-weight:700;color:var(--text2);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.edot{width:6px;height:6px;border-radius:50%;background:var(--ec,#CCC);flex-shrink:0}
+.emain{display:flex;align-items:flex-start;gap:10px}
+.eico{width:36px;height:36px;border-radius:10px;background:var(--eb,#F5F5F5);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ebody{flex:1;min-width:0}
+.etitle{font-size:13.5px;font-weight:800;color:#2D1500;line-height:1.3}
+.esub{font-size:11px;color:#999;margin-top:2px}
+.edetails{margin-top:7px}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:3px;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;margin:2px 2px 2px 0;line-height:1.2}
+.bres{background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9}
+.bprice{background:#FFF3E0;color:#BF360C;border:1px solid #FFCC80}
+.enote{font-size:11px;color:#888;margin-top:5px;line-height:1.65;white-space:pre-line}
+.erec{margin-top:6px;background:#FFFDE7;border:1.5px solid #FFE57F;border-radius:8px;padding:6px 10px;font-size:11px;color:#6D4C00;line-height:1.55}
+.ephone{font-size:11px;color:#888;margin-top:4px}
+.ephone a{color:var(--orange);text-decoration:none}
+
+/* Transport chip */
+.trow{display:flex;justify-content:center;padding:3px 16px}
+.tpill{display:flex;align-items:center;gap:5px;background:#fff;border:2px solid #E8DFCF;border-radius:20px;padding:5px 14px;font-size:11.5px;font-weight:700;color:#777;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+
+/* Memo box */
+.memobox{background:#FFFDE7;border:2px dashed #FFD54F;border-radius:12px;padding:10px 13px;margin:4px 14px;font-size:11.5px;color:#5D3F00;line-height:1.65;white-space:pre-line}
+.memotitle{font-weight:800;color:#E65100;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+
+/* Section label */
+.slabel{padding:12px 16px 3px;font-size:10.5px;font-weight:700;color:#BBB;letter-spacing:1.2px;text-transform:uppercase}
+
+/* ── LIST VIEW ── */
+.listview{padding:6px 0 60px}
+.lday{margin-bottom:2px}
+.ldhdr{padding:9px 16px;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px;background:linear-gradient(to right,var(--dh1),var(--dh2))}
+.lrow{display:flex;align-items:flex-start;gap:8px;padding:7px 16px;border-bottom:1px solid #F0E4CC;background:#fff}
+.ltime{font-size:10.5px;font-weight:700;color:#BBB;width:38px;flex-shrink:0;padding-top:2px}
+.lico{font-size:14px;flex-shrink:0;padding-top:1px}
+.ltitle{font-size:12.5px;font-weight:700;color:#333;flex:1;line-height:1.3}
+.ltag{font-size:10px;padding:2px 6px;border-radius:4px;background:#E8F5E9;color:#2E7D32;white-space:nowrap;flex-shrink:0;align-self:flex-start}
+
+/* Colors */
+.c-home{--ec:#90A4AE;--eb:#ECEFF1}
+.c-transport{--ec:#64B5F6;--eb:#E3F2FD}
+.c-meal{--ec:#FFA726;--eb:#FFF3E0}
+.c-hotel{--ec:#66BB6A;--eb:#E8F5E9}
+.c-activity{--ec:#BA68C8;--eb:#F3E5F5}
+.c-spot{--ec:#26C6DA;--eb:#E0F7FA}
+.c-shopping{--ec:#F06292;--eb:#FCE4EC}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-deco">🌺✈️🌊🐠🌴🌺</div>
+  <div class="hdr-title">わくわく石垣島旅行 🌺</div>
+  <div class="hdr-sub">2026.5.11〜5.17 ｜ 石垣島・小浜島・竹富島</div>
+  <div class="hdr-wave"></div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs-wrap">
+<div class="tabs" id="tabs">
+  <button class="tab active" onclick="show('d1')"><span class="tn">Day1</span><span class="td">5/11 日</span></button>
+  <button class="tab" onclick="show('d2')"><span class="tn">Day2</span><span class="td">5/12 月</span></button>
+  <button class="tab" onclick="show('d3')"><span class="tn">Day3</span><span class="td">5/13 火</span></button>
+  <button class="tab" onclick="show('d4')"><span class="tn">Day4</span><span class="td">5/14 水</span></button>
+  <button class="tab" onclick="show('d5')"><span class="tn">Day5</span><span class="td">5/15 木</span></button>
+  <button class="tab" onclick="show('d6')"><span class="tn">Day6</span><span class="td">5/16 金</span></button>
+  <button class="tab" onclick="show('d7')"><span class="tn">Day7</span><span class="td">5/17 土</span></button>
+  <button class="tab" onclick="show('list')"><span class="tn">📋</span><span class="td">一覧</span></button>
+</div>
+</nav>
+
+<!-- ═══════════════════════════════ DAY 1 ═══════════════════════════════ -->
+<div class="panel active" id="d1">
+<div class="dhdr" style="--dh1:#FF6B35;--dh2:#FFA726">
+  <div class="dhdr-bg">1</div>
+  <div class="dhdr-emoji">✈️</div>
+  <div class="dhdr-title">出発 → 小浜島へ！</div>
+  <div class="dhdr-date">5月11日（日）</div>
+  <div class="dhdr-loc">🏠 自宅 → ✈️ 羽田 → 🛬 石垣 → 🏝️ 小浜島</div>
+</div>
+<div class="tl">
+
+  <div class="erow"><div class="ecard c-home">
+    <div class="etime"><span class="edot"></span>6:15</div>
+    <div class="emain"><div class="eico">🏠</div><div class="ebody">
+      <div class="etitle">自宅 出発</div>
+      <div class="enote">羽田空港 P3・P4 4階へ向かう</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 車で約30〜45分</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>7:00</div>
+    <div class="emain"><div class="eico">✈️</div><div class="ebody">
+      <div class="etitle">羽田空港 P3・P4 4階</div>
+      <div class="enote">搭乗ゲート：4階（P3・P4）</div>
+    </div></div>
+  </div></div>
+
+  <div class="memobox"><div class="memotitle">🍙 朝ごはん購入メモ</div>第2ターミナル 2F ターミナルロビー（北）8番付近
+保安検査前に購入すること！
+👦 子ども：いなりおこわ
+👨‍👩 親：スタバ</div>
+
+  <div class="trow"><div class="tpill">✈️ ANA 089便・約3時間</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>8:30</div>
+    <div class="emain"><div class="eico">🛫</div><div class="ebody">
+      <div class="etitle">羽田 出発</div>
+      <div class="edetails"><span class="badge bres">✅ ANA 089便　予約番号：0455</span></div>
+    </div></div>
+  </div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>11:30</div>
+    <div class="emain"><div class="eico">🛬</div><div class="ebody">
+      <div class="etitle">新石垣空港 到着</div>
+      <div class="enote">手荷物受け取り後、タクシー乗り場へ</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚕 タクシー 約20分</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>12:30ごろ</div>
+    <div class="emain"><div class="eico">🚢</div><div class="ebody">
+      <div class="etitle">サバニ船でランチ</div>
+      <div class="edetails">
+        <div class="erec">⭐ 沖縄の伝統漁船サバニでのランチクルーズ！新鮮な海の幸が楽しめる🐟</div>
+        <span class="badge bprice">¥ 〜¥2,500/人</span>
+        <div class="enote">📍 石垣港付近</div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚶 徒歩 5分</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>13:30</div>
+    <div class="emain"><div class="eico">⛴</div><div class="ebody">
+      <div class="etitle">石垣港離島ターミナル</div>
+      <div class="edetails">
+        <span class="badge bres">✅ 予約番号：3799-2750-552</span>
+        <span class="badge bprice">¥ 大人¥830 / 子¥420（片道）</span>
+        <div class="enote">集合：出発15分前 / 3・4番のりば</div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">⛴ フェリー 約30分</div></div>
+
+  <div class="erow"><div class="ecard c-spot">
+    <div class="etime"><span class="edot"></span>14:30</div>
+    <div class="emain"><div class="eico">🏝️</div><div class="ebody">
+      <div class="etitle">小浜島 到着！</div>
+      <div class="enote">はいむるぶしの送迎バスへ乗車</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚌 送迎バス 約10分</div></div>
+
+  <div class="erow"><div class="ecard c-hotel">
+    <div class="etime"><span class="edot"></span>15:00</div>
+    <div class="emain"><div class="eico">🏨</div><div class="ebody">
+      <div class="etitle">はいむるぶし チェックイン</div>
+      <div class="edetails">
+        <span class="badge bres">✅ 予約番号：3420-2316-7599</span>
+        <span class="badge bprice">¥ オーシャンビュー・プレミアム 夕朝食付き</span>
+        <div class="enote">チェックイン：15:00〜19:00
+レンタルカート付 🏌️</div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚶 徒歩すぐ</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>17:30</div>
+    <div class="emain"><div class="eico">🍽️</div><div class="ebody">
+      <div class="etitle">ザ・ビュッフェ（夕食）</div>
+      <div class="edetails">
+        <span class="badge bres">✅ 予約番号：6KUCLN（5名）</span>
+        <div class="erec">⭐ 石垣牛ロースト・海ぶどう・ラフテー・サーターアンダーギーなど沖縄料理が◎みたい！</div>
+      </div>
+    </div></div>
+  </div></div>
+
+</div></div>
+
+<!-- ═══════════════════════════════ DAY 2 ═══════════════════════════════ -->
+<div class="panel" id="d2">
+<div class="dhdr" style="--dh1:#00ACC1;--dh2:#26A69A">
+  <div class="dhdr-bg">2</div>
+  <div class="dhdr-emoji">🏖️</div>
+  <div class="dhdr-title">小浜島 満喫day！</div>
+  <div class="dhdr-date">5月12日（月）</div>
+  <div class="dhdr-loc">🏝️ 小浜島 終日</div>
+</div>
+<div class="tl">
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>朝</div>
+    <div class="emain"><div class="eico">🍳</div><div class="ebody">
+      <div class="etitle">ホテルビュッフェ（朝食）</div>
+      <div class="erec" style="margin-top:6px">⭐ 石垣牛ロースト・海ぶどう・ラフテー・サーターアンダーギー</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚶 徒歩すぐ</div></div>
+
+  <div class="erow"><div class="ecard c-activity">
+    <div class="etime"><span class="edot"></span>午前</div>
+    <div class="emain"><div class="eico">🏖️</div><div class="ebody">
+      <div class="etitle">ビーチ・プール</div>
+      <div class="enote">ホテルのビーチ＆プールでのんびり♪
+☀️ 日焼け止め・帽子必須！</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚲 レンタサイクル</div></div>
+
+  <div class="erow"><div class="ecard c-activity">
+    <div class="emain"><div class="eico">🚲</div><div class="ebody">
+      <div class="etitle">シュガーロード サイクリング</div>
+      <div class="enote">全長約2km、なだらかな丘陵の絶景ロード！
+車が少なく子どもも安全😊 景色が最高✨</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚲 サイクリング</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>ランチ</div>
+    <div class="emain"><div class="eico">🍽️</div><div class="ebody">
+      <div class="etitle">やらます　or　海人テラス</div>
+      <div class="enote">当日の混み具合で決める！どちらも島グルメが楽しめる</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚲 サイクリング</div></div>
+
+  <div class="erow"><div class="ecard c-spot">
+    <div class="etime"><span class="edot"></span>午後</div>
+    <div class="emain"><div class="eico">🐠</div><div class="ebody">
+      <div class="etitle">コーラルビーチ</div>
+      <div class="enote">透明度抜群！小さい子も入りやすい浅瀬あり🐟
+日焼け止め・ラッシュガード必須！</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚶 徒歩</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>17:30</div>
+    <div class="emain"><div class="eico">🍽️</div><div class="ebody">
+      <div class="etitle">ザ・ビュッフェ（夕食）</div>
+      <div class="edetails">
+        <span class="badge bres">✅ 予約番号：C5UJ95（5名）</span>
+        <div class="erec">⭐ 石垣牛ロースト・海ぶどう・ラフテー・サーターアンダーギー</div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚶 徒歩</div></div>
+
+  <div class="erow"><div class="ecard c-activity">
+    <div class="etime"><span class="edot"></span>夜</div>
+    <div class="emain"><div class="eico">🌙</div><div class="ebody">
+      <div class="etitle">ナイトウォーク＆星空</div>
+      <div class="enote">小浜島は星がとてもきれい！ホテル周辺の夜の散歩✨
+子どもを先に就寝させてから大人で楽しんで🌟</div>
+    </div></div>
+  </div></div>
+
+</div></div>
+
+<!-- ═══════════════════════════════ DAY 3 ═══════════════════════════════ -->
+<div class="panel" id="d3">
+<div class="dhdr" style="--dh1:#1E88E5;--dh2:#7C4DFF">
+  <div class="dhdr-bg">3</div>
+  <div class="dhdr-emoji">⛴</div>
+  <div class="dhdr-title">小浜島 → フサキへ移動</div>
+  <div class="dhdr-date">5月13日（火）</div>
+  <div class="dhdr-loc">🏝️ 小浜島 → ⛴ フェリー → 🏨 フサキ</div>
+</div>
+<div class="tl">
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>朝</div>
+    <div class="emain"><div class="eico">🍳</div><div class="ebody">
+      <div class="etitle">ホテルビュッフェ（朝食）</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚶 荷物まとめてチェックアウト</div></div>
+
+  <div class="erow"><div class="ecard c-hotel">
+    <div class="emain"><div class="eico">🏨</div><div class="ebody">
+      <div class="etitle">はいむるぶし チェックアウト</div>
+      <div class="enote">荷物をまとめて港へ出発！</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚌 送迎バス 約10分</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>10:55</div>
+    <div class="emain"><div class="eico">⛴</div><div class="ebody">
+      <div class="etitle">小浜港 フェリー出発</div>
+      <div class="edetails">
+        <span class="badge bprice">¥ 大人¥830 / 子¥420</span>
+        <div class="enote">八重山観光フェリー　📞 0980-82-5010</div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">⛴ フェリー 約30分</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>11:25</div>
+    <div class="emain"><div class="eico">🚢</div><div class="ebody">
+      <div class="etitle">石垣港 到着</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚕 タクシー 約5分</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>12:30ごろ</div>
+    <div class="emain"><div class="eico">🍣</div><div class="ebody">
+      <div class="etitle">鮨太郎 ランチ</div>
+      <div class="edetails">
+        <div class="erec">⭐ 石垣牛の炙り握りと地魚の刺身が人気！地元客にも愛される寿司店🍣</div>
+        <div class="enote">子どもメニューあり</div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚕 タクシー</div></div>
+
+  <div class="erow"><div class="ecard c-hotel">
+    <div class="emain"><div class="eico">🏨</div><div class="ebody">
+      <div class="etitle">フサキビーチリゾート チェックイン</div>
+      <div class="enote">チェックイン：15:00〜</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚶 徒歩すぐ</div></div>
+
+  <div class="erow"><div class="ecard c-activity">
+    <div class="etime"><span class="edot"></span>午後</div>
+    <div class="emain"><div class="eico">🏊</div><div class="ebody">
+      <div class="etitle">プール・ビーチ</div>
+      <div class="enote">リゾートのプール＆ビーチでのんびり</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚶 徒歩</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>17:00</div>
+    <div class="emain"><div class="eico">🔥</div><div class="ebody">
+      <div class="etitle">BBQ（夕食）</div>
+      <div class="enote">フサキのBBQエリアにて🥩 焼きたて最高！</div>
+    </div></div>
+  </div></div>
+
+</div></div>
+
+<!-- ═══════════════════════════════ DAY 4 ═══════════════════════════════ -->
+<div class="panel" id="d4">
+<div class="dhdr" style="--dh1:#43A047;--dh2:#00897B">
+  <div class="dhdr-bg">4</div>
+  <div class="dhdr-emoji">🚗</div>
+  <div class="dhdr-title">石垣島ドライブ！</div>
+  <div class="dhdr-date">5月14日（水）</div>
+  <div class="dhdr-loc">🚗 レンタカーで石垣島一周</div>
+</div>
+<div class="tl">
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>朝</div>
+    <div class="emain"><div class="eico">🍳</div><div class="ebody">
+      <div class="etitle">ホテルビュッフェ（朝食）</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 レンタカー出発</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>8:30</div>
+    <div class="emain"><div class="eico">🚗</div><div class="ebody">
+      <div class="etitle">レンタカー 出発</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 車で約20分</div></div>
+
+  <div class="erow"><div class="ecard c-spot">
+    <div class="emain"><div class="eico">🏖️</div><div class="ebody">
+      <div class="etitle">底地ビーチ</div>
+      <div class="enote">穏やかな波で子どもも安心！白い砂浜と透き通った海✨</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 車で約15分</div></div>
+
+  <div class="erow"><div class="ecard c-spot">
+    <div class="emain"><div class="eico">🌊</div><div class="ebody">
+      <div class="etitle">川平湾</div>
+      <div class="edetails">
+        <div class="erec">⭐ 石垣島を代表する絶景スポット！グラスボートで海中観察もできる</div>
+        <span class="badge bprice">¥ グラスボート 大人¥1,000 / 子¥500</span>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚶 徒歩すぐ</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>ランチ</div>
+    <div class="emain"><div class="eico">🍽️</div><div class="ebody">
+      <div class="etitle">カビラガーデン</div>
+      <div class="enote">川平湾そば。景色を眺めながらのランチ🌊</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 車で西回りドライブ</div></div>
+
+  <div class="erow"><div class="ecard c-activity">
+    <div class="etime"><span class="edot"></span>午後</div>
+    <div class="emain"><div class="eico">🚗</div><div class="ebody">
+      <div class="etitle">西側ドライブ・子ども昼寝タイム</div>
+      <div class="enote">石垣島西部を景色を楽しみながらゆっくりドライブ</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 時間があれば</div></div>
+
+  <div class="erow"><div class="ecard c-spot">
+    <div class="emain"><div class="eico">🌿</div><div class="ebody">
+      <div class="etitle">やいま村（時間あれば）</div>
+      <div class="enote">八重山の伝統家屋が再現された体験施設
+かわいいリスザルにも会える🐒</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 車で移動</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>17:00</div>
+    <div class="emain"><div class="eico">🥩</div><div class="ebody">
+      <div class="etitle">あだん亭（夕食）</div>
+      <div class="edetails">
+        <div class="erec">⭐ 石垣牛ステーキ・ヤシガニが有名みたい！</div>
+        <div class="ephone">📞 <a href="tel:0980-83-5221">0980-83-5221</a></div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 ドライブ</div></div>
+
+  <div class="erow"><div class="ecard c-shopping">
+    <div class="etime"><span class="edot"></span>夜</div>
+    <div class="emain"><div class="eico">🛍️</div><div class="ebody">
+      <div class="etitle">ユーグレナモール</div>
+      <div class="enote">お土産購入 🎁 &amp; 翌日の子どもランチ購入</div>
+    </div></div>
+  </div></div>
+
+</div></div>
+
+<!-- ═══════════════════════════════ DAY 5 ═══════════════════════════════ -->
+<div class="panel" id="d5">
+<div class="dhdr" style="--dh1:#D81B60;--dh2:#F4511E">
+  <div class="dhdr-bg">5</div>
+  <div class="dhdr-emoji">📷</div>
+  <div class="dhdr-title">ビーチ＆観光スポット</div>
+  <div class="dhdr-date">5月15日（木）</div>
+  <div class="dhdr-loc">📍 石垣島</div>
+</div>
+<div class="tl">
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>朝</div>
+    <div class="emain"><div class="eico">🍳</div><div class="ebody">
+      <div class="etitle">ホテルビュッフェ（朝食）</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚶 徒歩すぐ</div></div>
+
+  <div class="erow"><div class="ecard c-activity">
+    <div class="etime"><span class="edot"></span>午前</div>
+    <div class="emain"><div class="eico">📷</div><div class="ebody">
+      <div class="etitle">フサキビーチ・写真・プール</div>
+      <div class="enote">ホテルのビーチで写真撮影＆プールタイム
+最高の思い出を写真に残そう📸</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 移動</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>ランチ</div>
+    <div class="emain"><div class="eico">🍽️</div><div class="ebody">
+      <div class="etitle">セントエルモ</div>
+      <div class="enote">4月中旬に電話で要確認！</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 移動</div></div>
+
+  <div class="erow"><div class="ecard c-spot">
+    <div class="etime"><span class="edot"></span>午後</div>
+    <div class="emain"><div class="eico">🏘️</div><div class="ebody">
+      <div class="etitle">パパ屋</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 当日決め</div></div>
+
+  <div class="erow"><div class="ecard c-spot">
+    <div class="emain"><div class="eico">🌿</div><div class="ebody">
+      <div class="etitle">名蔵アンパル／やいま村／石垣島鍾乳洞</div>
+      <div class="enote">当日の状況で決める！どれも面白そう✨
+🦅 名蔵アンパル：マングローブ観察
+🌿 やいま村：伝統文化体験
+🦇 石垣島鍾乳洞：涼しい洞窟探検</div>
+      <div class="edetails"><span class="badge bprice">¥ 鍾乳洞：大人¥1,200 / 子¥600</span></div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 車で移動</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>17:00</div>
+    <div class="emain"><div class="eico">🐟</div><div class="ebody">
+      <div class="etitle">つーなー（夕食）</div>
+      <div class="edetails">
+        <span class="badge bres">✅ 予約済み</span>
+        <div class="erec">⭐ 生まぐろ丼が絶品！地元でも大人気の名店🐟</div>
+        <div class="ephone">📞 <a href="tel:0980-87-9914">0980-87-9914</a></div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚗 車でホテルへ</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>18:30</div>
+    <div class="emain"><div class="eico">🚗</div><div class="ebody">
+      <div class="etitle">レンタカー返却</div>
+    </div></div>
+  </div></div>
+
+</div></div>
+
+<!-- ═══════════════════════════════ DAY 6 ═══════════════════════════════ -->
+<div class="panel" id="d6">
+<div class="dhdr" style="--dh1:#6A1B9A;--dh2:#1565C0">
+  <div class="dhdr-bg">6</div>
+  <div class="dhdr-emoji">🐂</div>
+  <div class="dhdr-title">竹富島 日帰り！</div>
+  <div class="dhdr-date">5月16日（金）</div>
+  <div class="dhdr-loc">⛴ 石垣 → 🏝️ 竹富島 → ⛴ 石垣</div>
+</div>
+<div class="tl">
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>朝</div>
+    <div class="emain"><div class="eico">🍳</div><div class="ebody">
+      <div class="etitle">ホテルビュッフェ（朝食）</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚕 タクシーで石垣港へ</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>9:00</div>
+    <div class="emain"><div class="eico">🚶</div><div class="ebody">
+      <div class="etitle">ホテル出発</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">⛴ フェリー 約10分</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>10:00</div>
+    <div class="emain"><div class="eico">⛴</div><div class="ebody">
+      <div class="etitle">竹富島へ フェリー出発</div>
+      <div class="edetails">
+        <span class="badge bprice">¥ 往復：大人¥1,460 / 子¥740</span>
+        <div class="ephone">📞 八重山観光フェリー <a href="tel:0980-82-5010">0980-82-5010</a></div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚌 バス or タクシー</div></div>
+
+  <div class="erow"><div class="ecard c-activity">
+    <div class="emain"><div class="eico">🐂</div><div class="ebody">
+      <div class="etitle">水牛車</div>
+      <div class="edetails">
+        <div class="erec">⭐ 竹富島といえばこれ！ゆったり集落散策。三線の音色も♪</div>
+        <span class="badge bprice">¥ 大人¥2,000 / 子¥1,000</span>
+        <div class="ephone">📞 <a href="tel:0980-85-2998">0980-85-2998</a></div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚲 レンタサイクル</div></div>
+
+  <div class="erow"><div class="ecard c-spot">
+    <div class="emain"><div class="eico">🗼</div><div class="ebody">
+      <div class="etitle">なごみの塔</div>
+      <div class="enote">竹富島の集落を一望できる展望台📸
+※老朽化のため登れない場合あり</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚲 サイクリング</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>ランチ</div>
+    <div class="emain"><div class="eico">🍜</div><div class="ebody">
+      <div class="etitle">竹乃子</div>
+      <div class="edetails">
+        <div class="erec">⭐ 八重山そば・ソーキそばが有名みたい！</div>
+        <div class="ephone">📞 <a href="tel:0980-85-2251">0980-85-2251</a></div>
+      </div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚲 サイクリング</div></div>
+
+  <div class="erow"><div class="ecard c-spot">
+    <div class="emain"><div class="eico">🌅</div><div class="ebody">
+      <div class="etitle">西桟橋</div>
+      <div class="enote">夕日の名所！白い桟橋が美しい📸
+サンセットは絶景🌇</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚲 サイクリング</div></div>
+
+  <div class="erow"><div class="ecard c-spot">
+    <div class="emain"><div class="eico">⭐</div><div class="ebody">
+      <div class="etitle">カイジ浜（星砂の浜）</div>
+      <div class="enote">星の形をした砂を探してみよう！
+子どもが大喜びすること間違いなし⭐🌟</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚲 港へ移動</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>15:05</div>
+    <div class="emain"><div class="eico">⛴</div><div class="ebody">
+      <div class="etitle">竹富港 出発 → 石垣戻り</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">⛴ フェリー約10分 → 🏨 ホテルへ</div></div>
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>17:30</div>
+    <div class="emain"><div class="eico">🍽️</div><div class="ebody">
+      <div class="etitle">ホテルビュッフェ（夕食）</div>
+    </div></div>
+  </div></div>
+
+</div></div>
+
+<!-- ═══════════════════════════════ DAY 7 ═══════════════════════════════ -->
+<div class="panel" id="d7">
+<div class="dhdr" style="--dh1:#F57F17;--dh2:#FFB300">
+  <div class="dhdr-bg">7</div>
+  <div class="dhdr-emoji">🛫</div>
+  <div class="dhdr-title">いよいよ帰宅！</div>
+  <div class="dhdr-date">5月17日（土）</div>
+  <div class="dhdr-loc">🛫 石垣 → ✈️ 羽田 → 🏠 帰宅</div>
+</div>
+<div class="tl">
+
+  <div class="erow"><div class="ecard c-meal">
+    <div class="etime"><span class="edot"></span>朝</div>
+    <div class="emain"><div class="eico">🍳</div><div class="ebody">
+      <div class="etitle">ホテルビュッフェ（朝食）</div>
+      <div class="enote">最後の石垣の朝食をゆっくり堪能しよう！</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚌 ホテルシャトル</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>10:10</div>
+    <div class="emain"><div class="eico">🚌</div><div class="ebody">
+      <div class="etitle">ホテルシャトル 出発</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">🚌 シャトルバス</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>10:45</div>
+    <div class="emain"><div class="eico">✈️</div><div class="ebody">
+      <div class="etitle">新石垣空港</div>
+      <div class="enote">手続き・荷物預け・最終お土産チェック🎁</div>
+    </div></div>
+  </div></div>
+
+  <div class="memobox"><div class="memotitle">🐄 空港ランチ</div>石なぎ屋の石垣牛丼
+フライト前に空港内レストランで！</div>
+
+  <div class="trow"><div class="tpill">✈️ フライト 約3時間</div></div>
+
+  <div class="erow"><div class="ecard c-transport">
+    <div class="etime"><span class="edot"></span>12:25</div>
+    <div class="emain"><div class="eico">🛫</div><div class="ebody">
+      <div class="etitle">石垣 出発！</div>
+      <div class="enote">7日間の思い出をいっぱい抱えて帰ろう🌺</div>
+    </div></div>
+  </div></div>
+
+  <div class="trow"><div class="tpill">✈️ ～ ～ ～ ～ ～</div></div>
+
+  <div class="erow"><div class="ecard c-home">
+    <div class="emain"><div class="eico">🏠</div><div class="ebody">
+      <div class="etitle">羽田空港 → 帰宅！</div>
+      <div class="enote">お疲れさまでした！また来年も行こうね😊✨</div>
+    </div></div>
+  </div></div>
+
+</div></div>
+
+<!-- ═══════════════════════════════ LIST VIEW ═══════════════════════════ -->
+<div class="panel" id="list">
+<div class="dhdr" style="--dh1:#5D4037;--dh2:#795548">
+  <div class="dhdr-emoji">📋</div>
+  <div class="dhdr-title">7日間 全日程一覧</div>
+  <div class="dhdr-date">2026年5月11日（日）〜 5月17日（土）</div>
+</div>
+<div class="listview">
+
+  <div class="lday">
+    <div class="ldhdr" style="--dh1:#FF6B35;--dh2:#FFA726">✈️ Day1　5/11（日）出発 → 小浜島へ！</div>
+    <div class="lrow"><div class="ltime">6:15</div><div class="lico">🏠</div><div class="ltitle">自宅 出発</div></div>
+    <div class="lrow"><div class="ltime">7:00</div><div class="lico">✈️</div><div class="ltitle">羽田空港 P3・P4 4階</div></div>
+    <div class="lrow"><div class="ltime">8:30</div><div class="lico">🛫</div><div class="ltitle">羽田 出発（ANA 089便）</div><div class="ltag">予約済</div></div>
+    <div class="lrow"><div class="ltime">11:30</div><div class="lico">🛬</div><div class="ltitle">新石垣空港 到着</div></div>
+    <div class="lrow"><div class="ltime">12:30</div><div class="lico">🚢</div><div class="ltitle">サバニ船でランチ</div></div>
+    <div class="lrow"><div class="ltime">14:00</div><div class="lico">⛴</div><div class="ltitle">石垣港 → フェリー</div><div class="ltag">予約済</div></div>
+    <div class="lrow"><div class="ltime">14:30</div><div class="lico">🏝️</div><div class="ltitle">小浜島 到着</div></div>
+    <div class="lrow"><div class="ltime">15:00</div><div class="lico">🏨</div><div class="ltitle">はいむるぶし チェックイン</div><div class="ltag">予約済</div></div>
+    <div class="lrow"><div class="ltime">17:30</div><div class="lico">🍽️</div><div class="ltitle">ザ・ビュッフェ（夕食）</div><div class="ltag">予約済</div></div>
+  </div>
+
+  <div class="lday">
+    <div class="ldhdr" style="--dh1:#00ACC1;--dh2:#26A69A">🏖️ Day2　5/12（月）小浜島 満喫day！</div>
+    <div class="lrow"><div class="ltime">朝</div><div class="lico">🍳</div><div class="ltitle">ホテルビュッフェ（朝食）</div></div>
+    <div class="lrow"><div class="ltime">午前</div><div class="lico">🏖️</div><div class="ltitle">ビーチ・プール</div></div>
+    <div class="lrow"><div class="ltime"></div><div class="lico">🚲</div><div class="ltitle">シュガーロード サイクリング</div></div>
+    <div class="lrow"><div class="ltime">ランチ</div><div class="lico">🍽️</div><div class="ltitle">やらます or 海人テラス</div></div>
+    <div class="lrow"><div class="ltime">午後</div><div class="lico">🐠</div><div class="ltitle">コーラルビーチ</div></div>
+    <div class="lrow"><div class="ltime">17:30</div><div class="lico">🍽️</div><div class="ltitle">ザ・ビュッフェ（夕食）</div><div class="ltag">予約済</div></div>
+    <div class="lrow"><div class="ltime">夜</div><div class="lico">🌙</div><div class="ltitle">ナイトウォーク＆星空</div></div>
+  </div>
+
+  <div class="lday">
+    <div class="ldhdr" style="--dh1:#1E88E5;--dh2:#7C4DFF">⛴ Day3　5/13（火）小浜島 → フサキへ</div>
+    <div class="lrow"><div class="ltime">朝</div><div class="lico">🍳</div><div class="ltitle">ホテルビュッフェ・チェックアウト</div></div>
+    <div class="lrow"><div class="ltime">10:55</div><div class="lico">⛴</div><div class="ltitle">小浜港 フェリー出発</div></div>
+    <div class="lrow"><div class="ltime">11:25</div><div class="lico">🚢</div><div class="ltitle">石垣港 到着</div></div>
+    <div class="lrow"><div class="ltime">12:30</div><div class="lico">🍣</div><div class="ltitle">鮨太郎 ランチ</div></div>
+    <div class="lrow"><div class="ltime">午後</div><div class="lico">🏨</div><div class="ltitle">フサキビーチリゾート チェックイン</div></div>
+    <div class="lrow"><div class="ltime">午後</div><div class="lico">🏊</div><div class="ltitle">プール・ビーチ</div></div>
+    <div class="lrow"><div class="ltime">17:00</div><div class="lico">🔥</div><div class="ltitle">BBQ（夕食）</div></div>
+  </div>
+
+  <div class="lday">
+    <div class="ldhdr" style="--dh1:#43A047;--dh2:#00897B">🚗 Day4　5/14（水）石垣島ドライブ！</div>
+    <div class="lrow"><div class="ltime">朝</div><div class="lico">🍳</div><div class="ltitle">ホテルビュッフェ（朝食）</div></div>
+    <div class="lrow"><div class="ltime">8:30</div><div class="lico">🚗</div><div class="ltitle">レンタカー出発</div></div>
+    <div class="lrow"><div class="ltime"></div><div class="lico">🏖️</div><div class="ltitle">底地ビーチ</div></div>
+    <div class="lrow"><div class="ltime"></div><div class="lico">🌊</div><div class="ltitle">川平湾</div></div>
+    <div class="lrow"><div class="ltime">ランチ</div><div class="lico">🍽️</div><div class="ltitle">カビラガーデン</div></div>
+    <div class="lrow"><div class="ltime">午後</div><div class="lico">🚗</div><div class="ltitle">西側ドライブ・やいま村（時間あれば）</div></div>
+    <div class="lrow"><div class="ltime">17:00</div><div class="lico">🥩</div><div class="ltitle">あだん亭（夕食）</div></div>
+    <div class="lrow"><div class="ltime">夜</div><div class="lico">🛍️</div><div class="ltitle">ユーグレナモール（お土産）</div></div>
+  </div>
+
+  <div class="lday">
+    <div class="ldhdr" style="--dh1:#D81B60;--dh2:#F4511E">📷 Day5　5/15（木）ビーチ＆観光</div>
+    <div class="lrow"><div class="ltime">朝</div><div class="lico">🍳</div><div class="ltitle">ホテルビュッフェ（朝食）</div></div>
+    <div class="lrow"><div class="ltime">午前</div><div class="lico">📷</div><div class="ltitle">フサキビーチ・写真・プール</div></div>
+    <div class="lrow"><div class="ltime">ランチ</div><div class="lico">🍽️</div><div class="ltitle">セントエルモ</div></div>
+    <div class="lrow"><div class="ltime">午後</div><div class="lico">🏘️</div><div class="ltitle">パパ屋</div></div>
+    <div class="lrow"><div class="ltime">午後</div><div class="lico">🌿</div><div class="ltitle">名蔵アンパル／やいま村／石垣島鍾乳洞（当日決め）</div></div>
+    <div class="lrow"><div class="ltime">17:00</div><div class="lico">🐟</div><div class="ltitle">つーなー（夕食）</div><div class="ltag">予約済</div></div>
+    <div class="lrow"><div class="ltime">18:30</div><div class="lico">🚗</div><div class="ltitle">レンタカー返却</div></div>
+  </div>
+
+  <div class="lday">
+    <div class="ldhdr" style="--dh1:#6A1B9A;--dh2:#1565C0">🐂 Day6　5/16（金）竹富島 日帰り！</div>
+    <div class="lrow"><div class="ltime">朝</div><div class="lico">🍳</div><div class="ltitle">ホテルビュッフェ（朝食）</div></div>
+    <div class="lrow"><div class="ltime">9:00</div><div class="lico">🚶</div><div class="ltitle">ホテル出発</div></div>
+    <div class="lrow"><div class="ltime">10:00</div><div class="lico">⛴</div><div class="ltitle">竹富島へ フェリー出発</div></div>
+    <div class="lrow"><div class="ltime"></div><div class="lico">🐂</div><div class="ltitle">水牛車</div></div>
+    <div class="lrow"><div class="ltime"></div><div class="lico">🚲</div><div class="ltitle">レンタサイクル・なごみの塔</div></div>
+    <div class="lrow"><div class="ltime">ランチ</div><div class="lico">🍜</div><div class="ltitle">竹乃子（八重山そば）</div></div>
+    <div class="lrow"><div class="ltime">午後</div><div class="lico">🌅</div><div class="ltitle">西桟橋・カイジ浜（星砂）</div></div>
+    <div class="lrow"><div class="ltime">15:05</div><div class="lico">⛴</div><div class="ltitle">竹富港 出発 → 石垣戻り</div></div>
+    <div class="lrow"><div class="ltime">17:30</div><div class="lico">🍽️</div><div class="ltitle">ホテルビュッフェ（夕食）</div></div>
+  </div>
+
+  <div class="lday">
+    <div class="ldhdr" style="--dh1:#F57F17;--dh2:#FFB300">🛫 Day7　5/17（土）帰宅！</div>
+    <div class="lrow"><div class="ltime">朝</div><div class="lico">🍳</div><div class="ltitle">ホテルビュッフェ（朝食）</div></div>
+    <div class="lrow"><div class="ltime">10:10</div><div class="lico">🚌</div><div class="ltitle">ホテルシャトル出発</div></div>
+    <div class="lrow"><div class="ltime">10:45</div><div class="lico">✈️</div><div class="ltitle">新石垣空港</div></div>
+    <div class="lrow"><div class="ltime">昼</div><div class="lico">🐄</div><div class="ltitle">石なぎ屋の石垣牛丼（空港ランチ）</div></div>
+    <div class="lrow"><div class="ltime">12:25</div><div class="lico">🛫</div><div class="ltitle">石垣 出発</div></div>
+    <div class="lrow"><div class="ltime"></div><div class="lico">🏠</div><div class="ltitle">羽田 → 帰宅！</div></div>
+  </div>
+
+</div></div>
+
+</div><!-- /app -->
+
+<script>
+function show(id) {
+  // Hide all panels
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  // Deactivate all tabs
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  // Show target
+  document.getElementById(id).classList.add('active');
+  // Activate corresponding tab
+  const tabs = document.querySelectorAll('.tab');
+  const map = { d1:0, d2:1, d3:2, d4:3, d5:4, d6:5, d7:6, list:7 };
+  if (map[id] !== undefined) tabs[map[id]].classList.add('active');
+  // Scroll tab into view
+  tabs[map[id] ?? 0].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
